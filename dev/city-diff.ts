@@ -1,7 +1,7 @@
 import chalk from 'chalk';
 import path from 'node:path';
 import { cClass, FileType, Savegame } from 'sc4/core';
-import { readRecordsAsBuffers, removePointers } from 'src/core/helpers.js';
+import { readRecordsAsBuffers, removePointers } from '../src/core/helpers.js';
 import { compareUint8Arrays } from 'uint8array-extras';
 
 let maps: any = {};
