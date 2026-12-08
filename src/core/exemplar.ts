@@ -716,7 +716,7 @@ function getTypeFromId(id: number): PropertyValueType {
 		let info = ExemplarProperty[name as keyof typeof ExemplarProperty];
 		if (typeof info === 'number') return 'Uint32';
 		let type = info[kPropertyType];
-		return Array.isArray(type) ? type[0] : type;
+		return typeof type === 'string' ? type : type[0];
 	}
 	return 'Uint32';
 }

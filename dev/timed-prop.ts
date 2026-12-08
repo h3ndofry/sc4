@@ -4,7 +4,7 @@ import CityManager from "sc4/api/city-manager.js";
 import { FileType, Savegame } from "sc4/core";
 import { PluginIndex } from "sc4/plugins";
 import path from 'node:path';
-import { removePointers } from "src/core/helpers.js";
+import { removePointers } from "../src/core/helpers.js";
 
 run(new Savegame(resource('City - CP before.sc4')));
 run(new Savegame(resource('City - CP after.sc4')));
