@@ -1,7 +1,7 @@
 // # worker-pool.ts
 import sea from 'node:sea';
 import { WorkerPool as BaseWorkerPool } from 'sc4/threading';
-import type { WorkerPoolOptions } from 'src/threading/worker-pool.js';
+import type { WorkerPoolOptions } from '../threading/worker-pool.js';
 
 // # WorkerPool()
 // Small helper class that overrides our basic worker pool so that we handle the 

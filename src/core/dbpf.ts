@@ -9,7 +9,7 @@ import { cClass, FileType } from './enums.js';
 import { fs, TGIIndex, getCompressionInfo } from 'sc4/utils';
 import { SmartBuffer } from 'smart-arraybuffer';
 import type { TGIArray, TGILiteral, TGIQuery, uint32 } from 'sc4/types';
-import type { FindParameters } from 'src/utils/tgi-index.js';
+import type { FindParameters } from '../utils/tgi-index.js';
 import type { DBPFFile, DecodedFileTypeId, FileTypeId } from './types.js';
 import TGI from './tgi.js';
 

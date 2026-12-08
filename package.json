@@ -15,7 +15,8 @@
     "./cli": "./lib/cli/cli.js",
     "./api": "./lib/api/api.js",
     "./api/*": "./lib/api/*",
-    "./submenus": "./lib/submenus/index.js"
+    "./submenus": "./lib/submenus/index.js",
+    "./types": "./lib/types/types.js"
   },
   "imports": {
     "#cli/*": {

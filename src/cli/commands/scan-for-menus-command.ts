@@ -8,7 +8,7 @@ import { getAllIds } from '#cli/data/standard-menus.js';
 import { DBPF, Exemplar, type Entry } from 'sc4/core';
 import { FileScanner } from 'sc4/plugins';
 import type { TGIArray } from 'sc4/types';
-import type LText from 'src/core/ltext.js';
+import type LText from '../../core/ltext.js';
 
 type Menu = {
 	id: number;
