@@ -7,8 +7,8 @@ export type { TGIQuery, TGILiteral };
 export type SingleResult<T> = T | undefined;
 export type ArrayResult<T> = T[];
 type Predicate<T, S extends T = T> = 
-	| ((entry: T, index?: number, ctx?: T[]) => unknown)
-	| ((entry: T, index?: number, ctx?: T[]) => entry is S);
+	| ((entry: T, index: number, ctx: T[]) => unknown)
+	| ((entry: T, index: number, ctx: T[]) => entry is S);
 export type TGIPredicate<T, S extends T = T> = Predicate<T, S>;
 
 export type FindParameters<T> =
