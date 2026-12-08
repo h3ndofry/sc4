@@ -91,28 +91,55 @@ abstract class SimGrid<T extends SimGridType> {
 	// ## constructor(opts)
 	// The SimGrid constructor allows us to construct a SimGrid easily by 
 	// automically figuring out a bunch of properties. For example, if a single 
-	// "size" field is specified, it assumes that we're dealing with a square - 
-	// which is simply always the case.
+	// "size" field is specified, it assumes that we're dealing with a square -
+	// which is simply always the case. If only data is given, the size is
+	// derived from its length, which must then be a perfect square.
 	constructor(opts: SimGridOptions<T> = {}) {
 		let {
 			data,
-			size = 0,
-			xSize = size,
-			zSize = size,
+			size,
+			xSize,
+			zSize,
 			resolution = 1,
 			resolutionExponent = Math.log2(resolution),
 			...rest
 		} = opts;
+
+		// The subclass sets `type` as a class field, which only gets
+		// initialized *after* this constructor has run, so read the type from
+		// the static property instead.
+		const type = (this.constructor as { [kFileType]?: T })[kFileType];
+
+		// Figure out the dimensions. Grids are always square, so if only one
+		// dimension is known, the other one is the same.
+		if (size === undefined && xSize === undefined && zSize === undefined) {
+			if (data) {
+				const side = Math.sqrt(data.length);
+				if (!Number.isInteger(side)) {
+					throw new RangeError(`Can't derive a square grid size from ${data.length} values. Specify xSize and zSize explicitly.`);
+				}
+				size = side as GridSize;
+			} else {
+				size = 0 as GridSize;
+			}
+		}
+		xSize ??= size ?? zSize!;
+		zSize ??= size ?? xSize;
+		const count = xSize * zSize;
+
 		if (data) {
+			if (data.length !== count) {
+				throw new RangeError(`Expected ${count} values for a ${xSize}x${zSize} grid, got ${data.length}.`);
+			}
 			if (Array.isArray(data)) {
-				const TypedArray = getTypedArray(this.type);
+				const TypedArray = getTypedArray(type!);
 				this.data = new TypedArray(data) as TypedArray<T>;
 			} else {
 				this.data = data;
 			}
-		} else if (this.type) {
-			const TypedArray = getTypedArray(this.type);
-			this.data = new TypedArray(size) as TypedArray<T>;
+		} else if (type) {
+			const TypedArray = getTypedArray(type);
+			this.data = new TypedArray(count) as TypedArray<T>;
 		}
 		Object.assign(this, {
 			xSize,
